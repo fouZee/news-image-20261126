@@ -114,7 +114,7 @@ def draw_sea_scene(d, x, y, w, h):
         d.ellipse([hx + 208 + i * 10, hy - 70 - i * 8,
                    hx + 226 + i * 10, hy - 52 - i * 8], fill=(120, 120, 120))
     # the mine: spiked circle in the water ahead of the bow
-    mx, my = x + w - 74, y + 168
+    mx, my = x + w - 74, y + 160
     for ang in range(0, 360, 45):
         import math
         x1 = mx + 15 * math.cos(math.radians(ang))
@@ -123,6 +123,8 @@ def draw_sea_scene(d, x, y, w, h):
         y2 = my + 26 * math.sin(math.radians(ang))
         d.line([x1, y1, x2, y2], fill=(8, 8, 8), width=4)
     d.ellipse([mx - 15, my - 15, mx + 15, my + 15], fill=(8, 8, 8))
+    # label the mine so the scene reads at a glance
+    d.text((mx - 52, my + 26), "MINE", font=F_TICK, fill=WHITE)
     # blast starburst above the mine
     bx, by = mx, my - 52
     for ang in range(0, 360, 30):
